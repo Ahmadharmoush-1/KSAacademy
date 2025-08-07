@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/contexts/StudentsContext.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1754585047732,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1754585047732,
+            "name": "Commit-0",
+            "content": "import React, { createContext, useContext, useState, useEffect } from 'react';\r\n\r\ninterface StudentsContextType {\r\n  activeStudents: number;\r\n  incrementStudents: () => void;\r\n}\r\n\r\nconst StudentsContext = createContext<StudentsContextType | undefined>(undefined);\r\n\r\nexport const StudentsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {\r\n  const [activeStudents, setActiveStudents] = useState<number>(() => {\r\n    const saved = localStorage.getItem('academy-active-students');\r\n    return saved ? parseInt(saved) : 487; // Starting with a realistic number\r\n  });\r\n\r\n  useEffect(() => {\r\n    localStorage.setItem('academy-active-students', activeStudents.toString());\r\n  }, [activeStudents]);\r\n\r\n  const incrementStudents = () => {\r\n    setActiveStudents(prev => prev + 1);\r\n  };\r\n\r\n  return (\r\n    <StudentsContext.Provider value={{ activeStudents, incrementStudents }}>\r\n      {children}\r\n    </StudentsContext.Provider>\r\n  );\r\n};\r\n\r\nexport const useStudents = () => {\r\n  const context = useContext(StudentsContext);\r\n  if (context === undefined) {\r\n    throw new Error('useStudents must be used within a StudentsProvider');\r\n  }\r\n  return context;\r\n};"
+        }
+    ]
+}

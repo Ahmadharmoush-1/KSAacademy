@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/App.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1754584880344,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1754584880344,
+            "name": "Commit-0",
+            "content": "import { Toaster } from \"@/components/ui/toaster\";\r\nimport { Toaster as Sonner } from \"@/components/ui/sonner\";\r\nimport { TooltipProvider } from \"@/components/ui/tooltip\";\r\nimport { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";\r\nimport { BrowserRouter, Routes, Route } from \"react-router-dom\";\r\nimport { LanguageProvider } from \"@/contexts/LanguageContext\";\r\nimport { StudentsProvider } from \"@/contexts/StudentsContext\";\r\nimport { Navbar } from \"@/components/Navbar\";\r\nimport { Footer } from \"@/components/Footer\";\r\nimport { Home } from \"./pages/Home\";\r\nimport { Activities } from \"./pages/Activities\";\r\nimport { Register } from \"./pages/Register\";\r\nimport { Dashboard } from \"./pages/Dashboard\";\r\nimport { Payment } from \"./pages/Payment\";\r\nimport { Contact } from \"./pages/Contact\";\r\nimport NotFound from \"./pages/NotFound\";\r\n\r\nconst queryClient = new QueryClient();\r\n\r\nconst App = () => (\r\n  <QueryClientProvider client={queryClient}>\r\n    <LanguageProvider>\r\n      <StudentsProvider>\r\n        <TooltipProvider>\r\n        <Toaster />\r\n        <Sonner />\r\n        <BrowserRouter>\r\n          <div className=\"min-h-screen flex flex-col\">\r\n            <Navbar />\r\n            <main className=\"flex-1\">\r\n              <Routes>\r\n                <Route path=\"/\" element={<Home />} />\r\n                <Route path=\"/activities\" element={<Activities />} />\r\n                <Route path=\"/register\" element={<Register />} />\r\n                <Route path=\"/dashboard\" element={<Dashboard />} />\r\n                <Route path=\"/payment\" element={<Payment />} />\r\n                <Route path=\"/contact\" element={<Contact />} />\r\n                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL \"*\" ROUTE */}\r\n                <Route path=\"*\" element={<NotFound />} />\r\n              </Routes>\r\n            </main>\r\n            <Footer />\r\n          </div>\r\n        </BrowserRouter>\r\n      </TooltipProvider>\r\n    </StudentsProvider>\r\n    </LanguageProvider>\r\n  </QueryClientProvider>\r\n);\r\n\r\nexport default App;"
+        }
+    ]
+}
